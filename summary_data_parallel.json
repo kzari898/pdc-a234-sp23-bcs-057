@@ -1,0 +1,15 @@
+{
+  "roll": "SP23-BCS-057",
+  "mode": "data_parallel",
+  "num_workers": 8,
+  "elapsed_seconds": 0.274,
+  "total_lines": 500000,
+  "status_counts": {
+    "2xx": 409325,
+    "3xx": 25258,
+    "4xx": 50154,
+    "5xx": 15263
+  },
+  "top_ip": "50.177.189.82",
+  "top_ip_requests": 300
+}

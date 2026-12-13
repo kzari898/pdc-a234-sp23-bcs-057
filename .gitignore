@@ -1,0 +1,6 @@
+log.txt
+image.raw
+*.raw
+__pycache__/
+.dev/
+*.docx
