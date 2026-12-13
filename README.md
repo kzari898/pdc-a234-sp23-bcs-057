@@ -15,7 +15,7 @@ python gen_image.py SP23-BCS-057 image.raw
 | I plot | `python pipeline/plot_speedup.py` | `speedup.png` + table |
 | II Bully election (XML-RPC) | `python election/node.py --id 0` … `--id 4` (5 terminals), or `python election/test_failover.py 2` | `election_log.txt` |
 | III GPU blur (CUDA, Kaggle T4) | upload `gpu/kaggle_blur.ipynb` to Kaggle, GPU T4, Run All | `kernel_metrics_{naive,optimized,async}.json` |
-| IV cloud vs edge | `bash cloud_edge/run_both.sh <key.pem> <user@vm-ip>` | `cloud_edge/timings.txt` |
+| IV cloud vs edge | `bash cloud_edge/run_both.sh codespace <name>` (or `vm <key.pem> <user@ip>`) | `cloud_edge/timings.txt` |
 | V MapReduce (Spark standalone, Option B) | `powershell -File mapreduce/start_cluster.ps1 -Workers 2`, then `python mapreduce/spark_job.py SP23-BCS-057 1` and `... 2` | `mapreduce_metrics.json` |
 
 Hadoop Streaming equivalent of Part V: `mapreduce/mapper.py` + `mapreduce/reducer.py`

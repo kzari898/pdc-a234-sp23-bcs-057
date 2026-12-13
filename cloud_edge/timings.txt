@@ -1,0 +1,20 @@
+=== 2026-12-14T02:33:47+05:00  edge = ZARI8, cloud = codespace pdc-a234-97rg4jv6xwq4fx777
+--- EDGE machine
+8 logical CPUs, Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+--- EDGE run (x3)
+blurred 4096x4096 in 0.612 s compute (checksum 2122184174)
+blurred 4096x4096 in 0.616 s compute (checksum 2122184174)
+blurred 4096x4096 in 0.608 s compute (checksum 2122184174)
+--- TRANSFER: image.raw (16777216 bytes) + blur_cpu.py to the cloud (x3)
+transfer_seconds=10.838
+transfer_seconds=10.809
+transfer_seconds=11.027
+--- CLOUD machine
+4
+Model name:                              AMD EPYC 7763 64-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.9Gi       1.3Gi        67Mi        12Gi        13Gi
+--- CLOUD run (x3)
+blurred 4096x4096 in 0.222 s compute (checksum 2122184174)
+blurred 4096x4096 in 0.207 s compute (checksum 2122184174)
+blurred 4096x4096 in 0.212 s compute (checksum 2122184174)
