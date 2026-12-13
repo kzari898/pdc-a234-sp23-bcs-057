@@ -33,8 +33,9 @@ int main(int argc, char** argv) {
         }
     };
 
-    float async_ms = time_ms([&] { run(true); }, 10);   // total incl. transfers, overlapped
-    float serial_ms = time_ms([&] { run(false); }, 10); // same work, no overlap (for comparison)
+    // each timed run ends with a full sync, so one run's copies never overlap the next run's (latency, not throughput)
+    float async_ms = time_ms([&] { run(true); CHECK(cudaDeviceSynchronize()); }, 10);   // total incl. transfers
+    float serial_ms = time_ms([&] { run(false); CHECK(cudaDeviceSynchronize()); }, 10); // same work, no overlap
     float kernel_ms = time_ms([&] {                     // compute-only: the 4 band kernels, data resident
         for (int b = 0; b < BANDS; b++) launch_shared(d_in, d_out, n, n, b * n / BANDS, (b + 1) * n / BANDS);
     });

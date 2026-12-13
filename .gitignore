@@ -4,3 +4,4 @@ image.raw
 __pycache__/
 .dev/
 *.docx
+report/*.html

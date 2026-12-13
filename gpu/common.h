@@ -57,7 +57,7 @@ static double naive_ms() {
     FILE* f = fopen("kernel_metrics_naive.json", "r");
     if (!f) { fprintf(stderr, "run ./naive first (kernel_metrics_naive.json missing)\n"); exit(1); }
     char buf[1024] = {0};
-    fread(buf, 1, sizeof buf - 1, f);
+    if (fread(buf, 1, sizeof buf - 1, f) == 0) buf[0] = 0;
     fclose(f);
     char* p = strstr(buf, "\"kernel_ms\":");
     return p ? atof(p + 12) : NAN;

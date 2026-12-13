@@ -1,0 +1,109 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Writing gen_image.py
+Writing common.h
+Writing naive.cu
+Writing optimized.cu
+Writing async.cu
+name, driver_version
+Tesla T4, 580.178.04
+Tesla T4, 580.178.04
+wrote 4096x4096 raw image to image.raw
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z10blur_naivePKhPhii' for 'sm_75'
+ptxas info    : Function properties for _Z10blur_naivePKhPhii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 83.053 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z11blur_sharedPKhPhiiii' for 'sm_75'
+ptxas info    : Function properties for _Z11blur_sharedPKhPhiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, used 1 barriers, 2000 bytes smem, 384 bytes cmem[0]
+ptxas info    : Compile time = 20.596 ms
+verify vs CPU reference: OK (0 mismatched pixels)
+wrote kernel_metrics_naive.json: kernel_ms=2.305 speedup_vs_naive=1.00
+verify vs CPU reference: OK (0 mismatched pixels)
+wrote kernel_metrics_optimized.json: kernel_ms=1.426 speedup_vs_naive=1.62
+verify vs CPU reference: OK (0 mismatched pixels)
+serial (1 stream) total: 3.972 ms | async (4 streams) total: 2.190 ms | overlap saved 44.9%
+wrote kernel_metrics_async.json: kernel_ms=1.262 speedup_vs_naive=1.83 async_ms=2.190
+{
+  "roll": "SP23-BCS-057",
+  "version": "async",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 1.262,
+  "speedup_vs_naive": 1.83,
+  "async_ms": 2.190
+}
+{
+  "roll": "SP23-BCS-057",
+  "version": "naive",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 2.305,
+  "speedup_vs_naive": 1.00
+}
+{
+  "roll": "SP23-BCS-057",
+  "version": "optimized",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 1.426,
+  "speedup_vs_naive": 1.62
+}
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)     Min (ns)    Max (ns)     StdDev (ns)            Name         
+ --------  ---------------  ---------  -------------  -------------  ---------  -----------  -------------  ----------------------
+     68.5      212,819,069          2  106,409,534.5  106,409,534.5  8,209,132  204,609,937  138,876,341.0  cudaHostAlloc         
+     22.0       68,237,105         23    2,966,830.7    2,116,583.0  1,724,704    3,976,854      975,319.3  cudaDeviceSynchronize 
+      8.5       26,294,742          3    8,764,914.0        5,786.0      4,238   26,284,718   15,172,595.4  cudaEventSynchronize  
+      0.3        1,027,169        176        5,836.2        4,426.0      3,195      120,965        9,113.4  cudaLaunchKernel      
+      0.3          798,287        184        4,338.5        3,477.0      2,800       23,095        2,738.9  cudaMemcpyAsync       
+      0.2          758,180          1      758,180.0      758,180.0    758,180      758,180            0.0  cuLibraryLoadData     
+      0.1          463,425        176        2,633.1          101.5         82      443,151       33,395.1  cuKernelGetName       
+      0.1          254,031          2      127,015.5      127,015.5    122,290      131,741        6,682.9  cudaMalloc            
+      0.0           49,035          6        8,172.5        8,743.0      2,706       13,495        4,588.7  cudaEventRecord       
+      0.0           31,667          4        7,916.8        4,291.5      3,756       19,328        7,618.1  cudaStreamCreate      
+      0.0           22,742          6        3,790.3        1,468.5        562       10,260        4,331.8  cudaEventCreate       
+      0.0              743          1          743.0          743.0        743          743            0.0  cuModuleGetLoadingMode
+      0.0              327          1          327.0          327.0        327          327            0.0  cuLibraryGetKernel    
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                   Name                                  
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  -----------------------------------------------------------------------
+    100.0       56,084,157        176  318,660.0  316,282.0   312,602   334,489      5,990.8  blur_shared(const unsigned char *, unsigned char *, int, int, int, int)
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  ---------  ---------  --------  --------  -----------  ----------------------------
+     51.5       32,824,222     92  356,785.0  347,833.0   342,233   403,095     17,029.3  [CUDA memcpy Host-to-Device]
+     48.5       30,970,721     92  336,638.3  320,489.5   319,289   403,160     27,242.5  [CUDA memcpy Device-to-Host]
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+    387.006     92     4.207     4.207     4.202     4.211        0.004  [CUDA memcpy Host-to-Device]
+    385.876     92     4.194     4.194     4.194     4.194        0.000  [CUDA memcpy Device-to-Host]
+
+Generated:
+	/kaggle/working/async_prof.nsys-rep
+	/kaggle/working/async_prof.sqlite
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 30449 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 370009 bytes to __results__.html
