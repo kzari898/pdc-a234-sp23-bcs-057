@@ -1,9 +1,27 @@
 {
   "name": "pdc-a234",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "features": { "ghcr.io/devcontainers/features/java:1": { "version": "17" } },
-  "hostRequirements": { "cpus": 4 },
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17"
+    },
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
   "postCreateCommand": "pip install --no-cache-dir pyspark numpy matplotlib",
-  "forwardPorts": [8080, 8081, 8082, 4040],
-  "portsAttributes": { "8080": { "label": "Spark master UI" }, "4040": { "label": "Spark app UI" } }
+  "forwardPorts": [
+    8080,
+    8081,
+    8082,
+    4040
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spark master UI"
+    },
+    "4040": {
+      "label": "Spark app UI"
+    }
+  }
 }
