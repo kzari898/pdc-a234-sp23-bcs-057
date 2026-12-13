@@ -1,0 +1,16 @@
+[
+  {
+    "roll": "SP23-BCS-057",
+    "workers": 1,
+    "elapsed_seconds": 3.187,
+    "top_path": "/about",
+    "top_count": 63094
+  },
+  {
+    "roll": "SP23-BCS-057",
+    "workers": 2,
+    "elapsed_seconds": 3.101,
+    "top_path": "/about",
+    "top_count": 63094
+  }
+]
