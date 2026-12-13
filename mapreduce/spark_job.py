@@ -28,7 +28,7 @@ spark = (SparkSession.builder.master(a.master).appName(f"top-paths-{a.workers}w"
          .config("spark.cores.max", a.workers).config("spark.executor.cores", 1)
          .config("spark.executor.memory", "1g").getOrCreate())
 sc = spark.sparkContext
-while len(sc._jsc.sc().getExecutorMemoryStatus()) - 1 < a.workers:  # wait for executors (minus the driver)
+while sc._jsc.sc().getExecutorMemoryStatus().size() - 1 < a.workers:  # wait for executors (minus the driver)
     time.sleep(0.5)
 
 t0 = time.perf_counter()
