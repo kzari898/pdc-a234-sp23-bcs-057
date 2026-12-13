@@ -30,6 +30,7 @@ spark = (SparkSession.builder.master(a.master).appName(f"top-paths-{a.workers}w"
 sc = spark.sparkContext
 while sc._jsc.sc().getExecutorMemoryStatus().size() - 1 < a.workers:  # wait for executors (minus the driver)
     time.sleep(0.5)
+sc.parallelize(range(64), 16).map(lambda x: x).count()  # warm-up: start Python workers on every executor, untimed
 
 t0 = time.perf_counter()
 top = (sc.textFile("file:///" + a.log.replace("\\", "/"), minPartitions=8)
